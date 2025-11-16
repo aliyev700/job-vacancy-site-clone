@@ -1,0 +1,57 @@
+{
+  "kind": "collectionType",
+  "collectionName": "jobs",
+  "info": {
+    "singularName": "job",
+    "pluralName": "jobs",
+    "displayName": "Job"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Company": {
+      "type": "text"
+    },
+    "Title": {
+      "type": "text"
+    },
+    "Location": {
+      "type": "string"
+    },
+    "Level": {
+      "type": "enumeration",
+      "enum": [
+        "Junior",
+        "Senior ",
+        "Middle"
+      ]
+    },
+    "Department": {
+      "type": "enumeration",
+      "enum": [
+        "Development",
+        "Design",
+        "Business",
+        "Marketing"
+      ]
+    },
+    "CompanyLogo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "job_application": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::job-application.job-application",
+      "inversedBy": "jobs"
+    }
+  }
+}
